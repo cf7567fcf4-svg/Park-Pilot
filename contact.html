@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park Pilot · Contact</title>
+<meta name="description" content="Send a message to Park Pilot, independent Walt Disney World trip planning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0f12);--ink:light-dark(#111318,#f2f3f5);--mute:light-dark(#5d6370,#9aa1ad);
+--tile:light-dark(#f4f5f7,#181a1f);--line:light-dark(#e3e5e9,#2a2d34);--chip:light-dark(#ffffff,#121418);
+--acc:#2448d8;--warn:#d93b2b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1{margin:0 0 12px;font-size:clamp(34px,6vw,52px);line-height:1.1;letter-spacing:-.02em}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:720px;margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(28px,5vw,56px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:12px;background:var(--tile);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.lead{color:var(--mute);font-size:17px;margin:0 0 28px;max-width:52ch}
+.lead a,footer a{color:inherit}
+.card{background:var(--tile);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.f{grid-column:span 2}.f.h{grid-column:span 1}
+@media(max-width:560px){.f.h{grid-column:span 2}}
+label{display:block;font-weight:600;margin-bottom:8px}
+.req{color:var(--warn)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px;-webkit-appearance:none;appearance:none}
+textarea{min-height:160px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{grid-column:span 2;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;font-size:16px;min-height:46px;padding:10px 24px;border-radius:12px;border:0;cursor:pointer;background:var(--acc);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+.err{color:var(--warn);font-weight:600;font-size:15px}.err:empty{display:none}
+#done{display:none}#done.show{display:block}
+#done p{color:var(--mute);font-size:17px;max-width:52ch}
+footer{padding:24px max(5vw,16px) 48px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<main class="band">
+ <div class="wrap">
+  <div class="top">
+   <a class="brand" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2448d8"/><path d="M7 19.5 25 11l-6.5 14-3.2-6.3L7 19.5Z" fill="#fff"/></svg>
+    Park Pilot
+   </a>
+   <a class="cta" href="./">Pre-flight check</a>
+  </div>
+  <div id="formView">
+   <h1>Contact your Pilot</h1>
+   <p class="lead">Questions about a trip, your plan or Pilot access? Send a message and we'll reply by email. You can also write to <a href="mailto:TheParkPilot@gmail.com">TheParkPilot@gmail.com</a>.</p>
+   <form class="card" id="form" novalidate>
+    <div class="f h"><label for="name">Your name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name"></div>
+    <div class="f h"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+    <div class="f h"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="f h"><label for="topic">What's it about?</label>
+     <select id="topic" name="topic"><option>Planning a new trip</option><option>A question about my trip plan</option><option>Pilot access and membership</option><option>Something else</option></select></div>
+    <div class="f"><label for="message">Message <span class="req" aria-hidden="true">*</span></label><textarea id="message" name="message" placeholder="How can your Pilot help?"></textarea></div>
+    <div class="row"><button type="submit" id="send">Send message</button><span class="err" id="err" role="alert"></span></div>
+   </form>
+  </div>
+  <div id="done" aria-live="polite">
+   <h1>Message sent</h1>
+   <p id="doneP"></p>
+   <a class="cta" href="./">Back to Park Pilot</a>
+  </div>
+ </div>
+</main>
+<footer>Park Pilot is an independent trip planning service and is not affiliated with Disney.</footer>
+<script src="config.js"></script>
+<script>
+{
+const SCRIPT_URL = window.PARK_PILOT_SCRIPT_URL || "";
+const form = document.getElementById("form"), err = document.getElementById("err"), btn = document.getElementById("send");
+const val = id => document.getElementById(id).value.trim();
+form.addEventListener("submit", async e => {
+ e.preventDefault();
+ const miss = [];
+ if (!val("name")) miss.push("your name");
+ if (!/^\S+@\S+\.\S+$/.test(val("email"))) miss.push("a valid email");
+ if (!val("message")) miss.push("a message");
+ if (miss.length) { err.textContent = "Please add " + miss.join(", ") + "."; return; }
+ if (!SCRIPT_URL) { err.textContent = "This form isn't connected yet. Please email TheParkPilot@gmail.com."; return; }
+ err.textContent = ""; btn.disabled = true; btn.textContent = "Sending…";
+ const payload = {type: "contact", name: val("name"), email: val("email"), phone: val("phone"), topic: val("topic"), message: val("message"), sentAt: new Date().toString()};
+ try {
+  await fetch(SCRIPT_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
+  document.getElementById("doneP").textContent = `Thanks, ${payload.name.split(" ")[0]}. Your Pilot will reply to ${payload.email}, usually within a day.`;
+  document.getElementById("formView").hidden = true;
+  document.getElementById("done").classList.add("show");
+  window.scrollTo(0, 0);
+ } catch (x) {
+  err.textContent = "Something went wrong. Check your connection and try again, or email TheParkPilot@gmail.com.";
+ }
+ btn.disabled = false; btn.textContent = "Send message";
+});
+}
+</script>
+</body>
+</html>

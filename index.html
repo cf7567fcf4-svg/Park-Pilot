@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park Pilot · Pre-flight check</title>
+<meta name="description" content="Tell Park Pilot how your crew likes to vacation and get three versions of your Walt Disney World trip by email.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0f12);--ink:light-dark(#111318,#f2f3f5);--mute:light-dark(#5d6370,#9aa1ad);
+--tile:light-dark(#f4f5f7,#181a1f);--line:light-dark(#e3e5e9,#2a2d34);--chip:light-dark(#ffffff,#121418);
+--acc:#2448d8;--accInk:#ffffff;--warn:#d93b2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:900px;margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(28px,5vw,56px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:12px;background:var(--tile);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.cta:focus-visible,.brand:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+footer a{color:inherit}
+.brand svg{width:30px;height:30px}
+header h1{font-size:clamp(36px,6vw,56px);margin-bottom:14px}
+header p{margin:0 0 8px;max-width:56ch;color:var(--mute);font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.facts div{background:var(--tile);border-radius:16px;padding:16px}
+.facts b{display:block;font-size:22px;letter-spacing:-.02em}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:560px){.facts{grid-template-columns:1fr}}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1000px;margin-inline:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:14px;padding:8px 13px;border-radius:99px;background:var(--tile)}
+nav a.done{background:var(--ink);color:var(--bg)}
+section.sec{border-bottom:1px solid var(--line)}
+section.sec h2{font-size:clamp(26px,3.4vw,32px)}
+section.sec>.wrap>p{margin:8px 0 24px;color:var(--mute);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 16px}
+.f{grid-column:span 6}.f.h{grid-column:span 3}.f.t{grid-column:span 2}
+@media(max-width:560px){.f.h,.f.t{grid-column:span 6}}
+.f>label,.f>.lb{display:block;font-weight:600;margin-bottom:8px}
+.hint{font-size:14px;color:var(--mute);margin:-4px 0 10px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px;-webkit-appearance:none;appearance:none}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.chips label:focus-within,.tiers label:focus-within,.opt:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border-radius:12px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-weight:500;font-size:15px;user-select:none}
+.chips input,.tiers input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label:has(input:checked){background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.chips label.np:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.tiers{grid-template-columns:1fr}}
+.tiers label{display:block;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--chip);cursor:pointer;position:relative}
+.tiers b{display:block;font-size:16px;line-height:1.2;margin:8px 0 4px}
+.tiers span{font-size:14px;color:var(--mute)}
+.tiers i{display:flex;gap:3px}.tiers i s{width:16px;height:4px;border-radius:2px;background:var(--line)}.tiers i s.on{background:var(--acc)}
+.tiers label:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.sub{grid-column:span 6;font-size:19px;margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
+.crowd{grid-column:span 6;background:var(--tile);border-radius:16px;padding:16px}
+.crowd h3{font-size:18px;margin-bottom:6px}
+.crowd .days{display:flex;gap:5px;overflow-x:auto;padding:10px 0 6px}
+.crowd .d{flex:none;width:48px;text-align:center;border-radius:10px;padding:6px 0;font-size:13px;line-height:1.25;color:#111318}
+.crowd .d b{display:block;font-size:18px}
+.crowd .d.off{opacity:.3}
+.lv1{background:#bfe6d9}.lv2{background:#f6e3a6}.lv3{background:#f5b9b0}.lv0{background:var(--line);color:var(--ink)!important}
+.crowd .key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.crowd .key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+.crowd .avg{font-weight:600;margin:4px 0 0}
+.req{color:var(--warn)}
+.opt{grid-column:span 6;display:flex;gap:12px;align-items:flex-start;background:var(--tile);border-radius:14px;padding:14px 16px;cursor:pointer}
+.opt input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.opt span{font-size:15px}
+.bar{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px max(5vw,16px)}
+.bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar small{color:var(--mute);font-size:14px}
+button{font:inherit;font-weight:600;font-size:16px;min-height:46px;padding:10px 22px;border-radius:12px;border:0;cursor:pointer}
+.go{background:var(--acc);color:var(--accInk)}
+.go:disabled{opacity:.6;cursor:default}
+.ghost{background:var(--tile);color:var(--ink)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.err{color:var(--warn);font-weight:600;font-size:15px;flex-basis:100%;order:3}.err:empty{display:none}
+.ferr{color:var(--warn);font-size:14px;font-weight:600;margin-top:6px}.ferr:empty{display:none}
+#done{display:none}#done.show{display:block}
+#done h2{font-size:clamp(32px,5vw,44px);margin-bottom:12px}
+#done p{color:var(--mute);max-width:56ch;font-size:17px}
+footer{padding:24px max(5vw,16px) 96px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <a class="brand" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2448d8"/><path d="M7 19.5 25 11l-6.5 14-3.2-6.3L7 19.5Z" fill="#fff"/></svg>
+    Park Pilot
+   </a>
+   <a class="cta" href="contact.html">Contact</a>
+  </div>
+  <h1>Pre-flight check</h1>
+  <p>Tell us how your crew likes to vacation. Your Pilot will email you three versions of your Walt Disney World trip: budget, moderate and best vacation ever.</p>
+  <div class="facts">
+   <div><b>About 10 min</b><span>Your answers save on this device as you go</span></div>
+   <div><b>3 trip versions</b><span>Sent to the email you give us</span></div>
+   <div><b>Daily crowd levels</b><span>Shown for the dates you pick</span></div>
+  </div>
+ </div>
+</header>
+<nav aria-label="Form sections"><div class="scroll" id="nav"></div></nav>
+<form id="form" novalidate></form>
+<section class="band" id="done" aria-live="polite">
+ <div class="wrap">
+  <h2 id="doneH">Sending…</h2>
+  <p id="doneP">One moment.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+   <button type="button" class="ghost" id="edit">Go back to my answers</button>
+  </div>
+ </div>
+</section>
+<div class="bar" id="bar"><div class="wrap"><small id="prog">0 of 9 sections started</small><span class="err" id="formErr"></span><button type="button" class="go" id="send">Send to my Pilot</button></div></div>
+<footer><p style="margin:0 0 8px">Questions? Email <a href="mailto:TheParkPilot@gmail.com">TheParkPilot@gmail.com</a> or <a href="contact.html">send us a message</a>.</p>Park Pilot is an independent trip planning service and is not affiliated with Disney. Crowd levels are the overall Orlando daily level from Undercover Tourist's crowd calendar. Your Pilot confirms prices and availability before anything is booked.</footer>
+<script src="config.js"></script>
+<script>
+{
+const SCRIPT_URL = window.PARK_PILOT_SCRIPT_URL || "";
+const KEY = "park-pilot-v1";
+const NP = "No preference";
+const CROWD = ["A998899999976788888777776666788","6668888888888888888887678888","8755677777788888888888888999988","888877777777666677666678887788","8877556776555666665567765568888","777777766667776666777666677766","6688876667776667777666677766667","7766666654444555433455444566665","578888655666643477776655666556","7777666788876667665457776568888","877777776677776555677889AAA973","34666646667666667999999AAAAAAAA"];
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const YN = ["Yes","Maybe","No"];
+const FLY = v => v.needFlights === "Yes, please book flights";
+
+const S = [
+ {id:"about",n:"About you",d:"Who's coming and where to send your trip.",f:[
+  {id:"name",type:"text",l:"Your name",req:1,w:"h"},
+  {id:"email",type:"email",l:"Email",req:1,w:"h",hint:"Your three trip versions are sent here."},
+  {id:"phone",type:"tel",l:"Phone",w:"h"},
+  {id:"contact",type:"radio",l:"Best way to reach you",o:["Email","Text","Phone call"],w:"h"},
+  {id:"adults",type:"number",l:"Adults (18 and over)",min:1,w:"t"},
+  {id:"kids",type:"number",l:"Children (under 18)",min:0,w:"t"},
+  {id:"ages",type:"text",l:"Everyone's ages",ph:"For example: 41, 39, 12, 8",w:"t"},
+  {id:"visit",type:"radio",l:"Have you been to Disney World before?",o:["First visit","Been once or twice","We go often"]},
+  {id:"occasion",type:"check",l:"Celebrating anything?",o:["Birthday","Anniversary","Honeymoon","First visit","Graduation","Family reunion","Just because"],np:"Nothing special"},
+  {id:"access",type:"check",l:"Mobility or accessibility needs",o:["Wheelchair","Scooter (ECV)","Limited walking or stamina","Stroller for little ones","Sensory needs"],np:"None"},
+  {id:"accessNotes",type:"textarea",l:"Anything else we should know about those needs?",show:v=>(v.access||[]).some(x=>x!=="None")}
+ ]},
+ {id:"budget",n:"Budget",d:"No dollar amounts. Pick the feel you want, and we'll price three versions around it.",f:[
+  {id:"budget",type:"tiers",l:"How do you want to spend on this trip?",o:[["As little as possible","Every dollar counts."],["Keep costs low","We'll cut corners to save."],["Comfortable, nothing crazy","A great trip without the splurges."],["Let's have some fun","Happy to get a little crazy."],["Trip of a lifetime","Go all out."]]}
+ ]},
+ {id:"dates",n:"Dates",d:"Give us a window and a range of lengths so we can show you shorter and longer versions at different prices.",f:[
+  {id:"start",type:"date",l:"Earliest you could arrive",w:"h"},
+  {id:"end",type:"date",l:"Latest you could leave",w:"h"},
+  {id:"ideal",type:"number",l:"Ideal number of nights",min:1,w:"t"},
+  {id:"minN",type:"number",l:"Fewest nights",min:1,w:"t"},
+  {id:"maxN",type:"number",l:"Most nights",min:1,w:"t"},
+  {id:"flex",type:"radio",l:"How flexible are your dates?",o:["Exact dates only","A few days either way","Anytime in that window","Totally flexible"]},
+  {id:"days",type:"radio",l:"Which days work for you?",o:["Weekends only","Monday to Friday only","Any days","Flexible, with some preferences"]},
+  {id:"avoid",type:"check",l:"Days you'd rather avoid",o:DAYS,show:v=>v.days==="Flexible, with some preferences"},
+  {type:"crowd"},
+  {id:"give",type:"radio",l:"If something has to give, what matters more?",o:["Saving money, even if the trip is shorter","Getting the length I want, even if it costs more","Show me both"]}
+ ]},
+ {id:"flights",n:"Flights",d:"Nonstop for convenience, or a layover to save some money.",f:[
+  {id:"needFlights",type:"radio",l:"Do you need flights?",o:["Yes, please book flights","No, we're driving","We'll handle our own flights"]},
+  {id:"airport",type:"text",l:"Which airport would you fly out of?",ph:"City or airport code",show:FLY},
+  {id:"stops",type:"radio",l:"Nonstop or layover?",o:["Nonstop only","Layovers are fine if they save money","Show me both"],show:FLY},
+  {id:"layover",type:"radio",l:"Longest layover you'd put up with",o:["Up to 1 hour","Up to 2 hours","Up to 3 hours","Longer, for a big saving"],show:v=>FLY(v)&&v.stops&&v.stops!=="Nonstop only"},
+  {id:"outTime",type:"check",l:"Flight there: time of day",o:["Morning","Afternoon","Evening"],np:NP,show:FLY},
+  {id:"backTime",type:"check",l:"Flight home: time of day",o:["Morning","Afternoon","Evening"],np:NP,show:FLY},
+  {id:"oddHours",type:"radio",l:"Very early or late-night flights if they're cheaper?",o:["Yes","No thanks"],show:FLY}
+ ]},
+ {id:"hotel",n:"Hotel",d:"Pick everything that appeals. These choices tell us which resorts fit you best.",f:[
+  {id:"where",type:"radio",l:"Where would you like to stay?",o:["Disney-owned resorts only","On property, any hotel","Off-site is fine",NP],hint:"\"On property, any hotel\" also includes non-Disney hotels inside the resort, like the Swan and Dolphin and the Disney Springs hotels."},
+  {id:"tier",type:"check",l:"Resort level",o:["Value","Moderate","Deluxe","Deluxe villas"],np:NP},
+  {id:"rooms",type:"number",l:"How many rooms?",min:1,w:"h"},
+  {id:"beds",type:"check",l:"Sleeping arrangements",o:["Two queen beds","One king bed","Sleeper sofa is fine","Separate bedroom or suite","Connecting rooms"],np:NP},
+  {type:"sub",l:"Amenities that matter to you"},
+  {id:"amDining",type:"check",l:"Dining at the resort",o:["Food court, cafeteria style","Sit-down restaurant on site","Signature dining on site"],np:NP},
+  {id:"amPool",type:"check",l:"Pools",o:["Themed pool with a slide","Lavish pool and water area","Quiet pool"],np:NP},
+  {id:"amTransport",type:"check",l:"Getting to the parks from the hotel",o:["Monorail","Skyliner","Boat","Walk to a park"],np:NP},
+  {id:"amRoom",type:"check",l:"In the room",o:["Kitchen or kitchenette","Balcony","Park or fireworks view"],np:NP},
+  {id:"amResort",type:"check",l:"Around the resort",o:["Big, immersive theming","Animals to see from the resort","Lounge or bar","Fitness center","Spa","Kids' clubs and activities","Campfires and movies under the stars"],np:NP},
+  {id:"amFeel",type:"check",l:"Practical and feel",o:["Laundry on site","Quiet and secluded","Lively and central"],np:NP},
+  {id:"closest",type:"radio",l:"Which park would you most like to stay close to?",o:["Magic Kingdom","EPCOT","Hollywood Studios","Animal Kingdom","Disney Springs",NP]}
+ ]},
+ {id:"parks",n:"Must Do Disney",d:"The heart of the trip. This is what we build your days around.",f:[
+  {id:"parks",type:"check",l:"Which parks do you want to visit?",o:["Magic Kingdom","EPCOT","Hollywood Studios","Animal Kingdom","Typhoon Lagoon","Blizzard Beach","Disney Springs"],np:NP},
+  {id:"parkDays",type:"number",l:"Park days",min:0,w:"t"},
+  {id:"restDays",type:"number",l:"Rest or pool days",min:0,w:"t"},
+  {id:"hopper",type:"radio",l:"Park Hopper (more than one park a day)?",o:["Yes","No","Advise me"],w:"t"},
+  {id:"ll",type:"radio",l:"Lightning Lane",o:["No Lightning Lane","Multi Pass","Single Pass for the big rides","Premier Pass","Not sure, advise me"],hint:"Paid line-skipping. Disney changes these options often; your Pilot confirms current versions and prices."},
+  {id:"priorities",type:"check",l:"What are your priorities in the parks?",o:["EPCOT festivals","Food","Rides","Shows and fireworks","Character meets","Shopping"]},
+  {id:"rides",type:"check",l:"What kind of rides?",o:["Big thrills: coasters and drops","Moderate: dark rides and simulators","Calm and gentle"],np:NP},
+  {id:"pace",type:"radio",l:"Morning pace",o:["Rope drop, there at opening","Easy morning start","Sleep in"],w:"h"},
+  {id:"midday",type:"radio",l:"Midday break at the hotel?",o:["Yes","No, all day in the park","Depends on the day"],w:"h"},
+  {id:"faves",type:"text",l:"Favorite characters or movies",ph:"Who does your crew love?"},
+  {id:"extras",type:"check",l:"Ticketed extras that interest you",o:["After-hours events","Halloween or Christmas parties","Dessert and fireworks parties","Guided tours"],np:"Not interested"},
+  {id:"mustdo",type:"textarea",l:"Anything you absolutely must do?",ph:"A ride, a show, a snack, a moment"}
+ ]},
+ {id:"dining",n:"Dining",d:"How your crew likes to eat shapes the whole day.",f:[
+  {id:"charMeal",type:"select",l:"Would you like to attend a character meal?",o:["Yes, definitely","Maybe one","No thanks","Not sure"],w:"h"},
+  {id:"signature",type:"radio",l:"Would you like a signature (fine dining) meal?",o:YN,w:"h"},
+  {id:"rhythm",type:"radio",l:"Your meal rhythm",o:["Snack carts only","Quick service only, no sit-downs","One big sit-down meal a day","Two big sit-down meals a day","Sit down for every meal",NP]},
+  {id:"restaurants",type:"textarea",l:"Any restaurant preferences?",ph:"Favorites, places you want to try, or places to skip"},
+  {id:"diet",type:"check",l:"Dietary needs",o:["Vegetarian","Vegan","Gluten-free","Dairy-free","Nut allergy","Shellfish allergy","Other allergy"],np:"None"},
+  {id:"dietNotes",type:"text",l:"Details on dietary needs",show:v=>(v.diet||[]).some(x=>x!=="None")},
+  {id:"dineBudget",type:"radio",l:"Dining budget feel",o:["Keep it cheap","Middle of the road","Treat ourselves","Money's no object"]},
+  {id:"plan",type:"radio",l:"Interested in a Disney dining plan?",o:["Yes","No","Advise me"],w:"h"},
+  {id:"drinks",type:"radio",l:"Adult drinks",o:["Drinking around the world at EPCOT sounds fun","A casual drink here and there","No alcohol"],w:"h"},
+  {id:"dinnerShow",type:"radio",l:"A dinner show, like a musical revue?",o:YN,w:"h"},
+  {id:"fwDining",type:"radio",l:"A meal with a fireworks view?",o:YN,w:"h"}
+ ]},
+ {id:"transport",n:"Getting around",d:"From the airport, and from the hotel to the parks.",f:[
+  {id:"airportRide",type:"radio",l:"Getting from the airport",o:["Rental car","Rideshare","Shuttle","Private car service",NP]},
+  {id:"around",type:"radio",l:"Getting around once you're there",o:["Disney transportation only","Our own or a rental car","Rideshare","A mix"]},
+  {id:"parkRide",type:"check",l:"How do you like to get to the parks?",o:["Drive","Bus","Boat","Skyliner","Monorail","Walking"],np:NP}
+ ]},
+ {id:"extras",n:"Extras",d:"The last few details.",f:[
+  {id:"activities",type:"check",l:"Anything outside the parks?",o:["Mini golf","Spa day","Golf","Disney Springs shopping and dining","Boating or water sports","Shows outside the parks"],np:"None"},
+  {id:"memories",type:"check",l:"Memory add-ons",o:["PhotoPass or Memory Maker","Souvenir budget planning","Autograph books or pin trading","Matching shirts or ears"],np:"None"},
+  {id:"heard",type:"radio",l:"How did you hear about us?",o:["A friend or family member","Social media","Search","I've booked with you before","Other"]},
+  {id:"notes",type:"textarea",l:"Anything else you'd like us to know?"},
+  {id:"optIn",type:"optin",l:"Send me Park Pilot tips, park news and offers by email. You can unsubscribe anytime."}
+ ]}
+];
+
+let v = {};
+try { v = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { v = {}; }
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const form = document.getElementById("form");
+
+function field(f) {
+ if (f.type === "sub") return `<h3 class="sub">${esc(f.l)}</h3>`;
+ if (f.type === "crowd") return `<div class="crowd" id="crowd"></div>`;
+ if (f.type === "optin") return `<label class="opt" data-f="${f.id}"><input type="checkbox" id="${f.id}" name="${f.id}"><span>${esc(f.l)}</span></label>`;
+ const w = f.w ? " " + f.w : "";
+ const hint = f.hint ? `<p class="hint">${esc(f.hint)}</p>` : "";
+ const req = f.req ? ` <span class="req" aria-hidden="true">*</span>` : "";
+ const ferr = `<div class="ferr" id="${f.id}-err"></div>`;
+ let inner;
+ if (f.type === "radio" || f.type === "check") {
+  const t = f.type === "radio" ? "radio" : "checkbox";
+  const opts = f.o.map((o, i) => `<label${f.type==="radio"&&o===NP?' class="np"':""}><input type="${t}" name="${f.id}" id="${f.id}-${i}" value="${esc(o)}">${esc(o)}</label>`);
+  if (f.np) opts.push(`<label class="np"><input type="checkbox" name="${f.id}" id="${f.id}-np" value="${esc(f.np)}" data-np="1">${esc(f.np)}</label>`);
+  inner = `<div class="chips" role="group" aria-labelledby="${f.id}-lb">${opts.join("")}</div>`;
+  return `<div class="f${w}" data-f="${f.id}"><span class="lb" id="${f.id}-lb">${esc(f.l)}${req}</span>${hint}${inner}</div>`;
+ }
+ if (f.type === "tiers") {
+  inner = `<div class="tiers" role="radiogroup" aria-labelledby="${f.id}-lb">${f.o.map((o, i) => `<label><input type="radio" name="${f.id}" id="${f.id}-${i}" value="${esc(o[0])}"><i>${[0,1,2,3,4].map(k=>`<s class="${k<=i?"on":""}"></s>`).join("")}</i><b>${esc(o[0])}</b><span>${esc(o[1])}</span></label>`).join("")}</div>`;
+  return `<div class="f" data-f="${f.id}"><span class="lb" id="${f.id}-lb">${esc(f.l)}</span>${inner}</div>`;
+ }
+ if (f.type === "select") inner = `<select id="${f.id}" name="${f.id}"><option value="">Choose one</option>${f.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`;
+ else if (f.type === "textarea") inner = `<textarea id="${f.id}" name="${f.id}" placeholder="${esc(f.ph||"")}"></textarea>`;
+ else inner = `<input type="${f.type}" id="${f.id}" name="${f.id}"${f.min!=null?` min="${f.min}" inputmode="numeric"`:""}${f.ph?` placeholder="${esc(f.ph)}"`:""}${f.type==="email"?' autocomplete="email"':""}${f.id==="name"?' autocomplete="name"':""}${f.type==="tel"?' autocomplete="tel"':""}>`;
+ return `<div class="f${w}" data-f="${f.id}"><label for="${f.id}">${esc(f.l)}${req}</label>${hint}${inner}${ferr}</div>`;
+}
+
+form.innerHTML = S.map(s => `<section class="sec band" id="${s.id}"><div class="wrap"><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><div class="grid">${s.f.map(field).join("")}</div></div></section>`).join("");
+document.getElementById("nav").innerHTML = S.map(s => `<a href="#${s.id}" id="nav-${s.id}">${esc(s.n)}</a>`).join("");
+
+const all = S.flatMap(s => s.f.filter(f => f.id));
+
+function fill() {
+ for (const f of all) {
+  const val = v[f.id];
+  if (f.type === "radio" || f.type === "tiers") form.querySelectorAll(`input[name="${f.id}"]`).forEach(i => i.checked = i.value === val);
+  else if (f.type === "check") form.querySelectorAll(`input[name="${f.id}"]`).forEach(i => i.checked = (val||[]).includes(i.value));
+  else if (f.type === "optin") document.getElementById(f.id).checked = val === true;
+  else { const el = document.getElementById(f.id); if (el) el.value = val ?? ""; }
+ }
+}
+
+function read(e) {
+ const t = e.target, name = t.name;
+ if (!name) return;
+ const f = all.find(x => x.id === name);
+ if (!f) return;
+ if (f.type === "check") {
+  const boxes = [...form.querySelectorAll(`input[name="${name}"]`)];
+  if (t.checked && t.dataset.np) boxes.forEach(b => { if (b !== t) b.checked = false; });
+  if (t.checked && !t.dataset.np) boxes.forEach(b => { if (b.dataset.np) b.checked = false; });
+  v[name] = boxes.filter(b => b.checked).map(b => b.value);
+ } else if (f.type === "optin") v[name] = t.checked;
+ else v[name] = t.value;
+ save(); update();
+}
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+
+const has = x => Array.isArray(x) ? x.length > 0 : x != null && x !== false && String(x).trim() !== "";
+const visible = f => !f.show || f.show(v);
+
+function parse(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; }
+function level(d) { if (d.getFullYear() !== 2027) return 0; const c = CROWD[d.getMonth()][d.getDate()-1]; return c === "A" ? 10 : +c; }
+function dayOff(d) {
+ const wd = (d.getDay() + 6) % 7;
+ if (v.days === "Weekends only") return wd < 5;
+ if (v.days === "Monday to Friday only") return wd > 4;
+ if (v.days === "Flexible, with some preferences") return (v.avoid||[]).includes(DAYS[wd]);
+ return false;
+}
+function dateErr() { const a = parse(v.start), b = parse(v.end); return a && b && b < a ? "Your latest departure is before your earliest arrival." : ""; }
+function crowdInfo() {
+ const a = parse(v.start), b = parse(v.end);
+ if (!a || !b || b < a) return null;
+ const list = [];
+ for (let d = new Date(a); d <= b && list.length < 62; d.setDate(d.getDate()+1)) list.push(new Date(d));
+ const on = list.filter(d => !dayOff(d) && level(d));
+ const avg = on.length ? on.reduce((s, d) => s + level(d), 0) / on.length : null;
+ return {list, avg, missing: list.some(d => !level(d))};
+}
+const word = n => n <= 3 ? "lowest crowds" : n <= 6 ? "average crowds" : "highest crowds";
+const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function drawCrowd() {
+ const box = document.getElementById("crowd");
+ const info = crowdInfo();
+ let body;
+ if (!info) body = `<p style="margin:6px 0 0;color:var(--mute)">Pick your earliest arrival and latest departure to see the expected crowd level for each day.</p>`;
+ else {
+  body = `<div class="days">${info.list.map(d => { const n = level(d); const cls = n ? (n<=3?"lv1":n<=6?"lv2":"lv3") : "lv0"; return `<div class="d ${cls}${dayOff(d)?" off":""}" title="${d.toDateString()}: ${n?"crowd level "+n:"not available yet"}">${WD[d.getDay()]}<br>${d.getMonth()+1}/${d.getDate()}<b>${n||"–"}</b></div>`; }).join("")}</div>`
+   + (info.avg ? `<p class="avg">Average across the days that work for you: ${info.avg.toFixed(1)} of 10, ${word(info.avg)}.</p>` : "")
+   + (info.missing ? `<p style="margin:4px 0 0;font-size:14px;color:var(--mute)">Days marked – don't have a crowd level yet (levels are loaded for 2027).</p>` : "");
+ }
+ box.innerHTML = `<h3>Expected crowds</h3><div class="key"><span style="--c:#bfe6d9">1–3 lowest</span><span style="--c:#f6e3a6">4–6 average</span><span style="--c:#f5b9b0">7–10 highest</span><span>Faded days don't fit your day choice</span></div>${body}`;
+}
+
+function update() {
+ for (const f of all) { const el = form.querySelector(`[data-f="${f.id}"]`); if (el) el.hidden = !visible(f); }
+ let started = 0;
+ for (const s of S) { const on = s.f.some(f => f.id && f.type !== "optin" && visible(f) && has(v[f.id])); if (on) started++; document.getElementById("nav-"+s.id).classList.toggle("done", on); }
+ document.getElementById("prog").textContent = `${started} of ${S.length} sections started`;
+ document.getElementById("end-err").textContent = dateErr();
+ drawCrowd();
+}
+
+function summary() {
+ const lines = ["PARK PILOT PRE-FLIGHT CHECK", `Sent ${new Date().toLocaleString()}`, ""];
+ for (const s of S) {
+  const rows = s.f.filter(f => f.id && f.type !== "optin" && visible(f) && has(v[f.id])).map(f => `${f.l}: ${Array.isArray(v[f.id]) ? v[f.id].join(", ") : v[f.id]}`);
+  if (s.id === "dates") {
+   const i = crowdInfo();
+   if (i) {
+    const known = i.list.filter(d => level(d));
+    if (known.length) rows.push("Daily crowd levels (1-10): " + known.map(d => `${WD[d.getDay()]} ${d.getMonth()+1}/${d.getDate()} ${level(d)}`).join("; "));
+    if (i.avg) rows.push(`Average crowd level on workable days: ${i.avg.toFixed(1)} of 10`);
+   }
+  }
+  if (!rows.length) continue;
+  lines.push(s.n.toUpperCase(), ...rows, "");
+ }
+ lines.push(`Marketing emails OK: ${v.optIn ? "Yes" : "No"}`);
+ return lines.join("\n");
+}
+
+const bar = document.getElementById("bar"), nav = document.getElementById("nav").parentElement, done = document.getElementById("done");
+function show(isDone) { form.hidden = isDone; bar.hidden = isDone; nav.hidden = isDone; done.classList.toggle("show", isDone); }
+
+async function submit() {
+ const err = document.getElementById("formErr");
+ const miss = [];
+ if (!has(v.name)) miss.push("name");
+ if (!/^\S+@\S+\.\S+$/.test((v.email||"").trim())) miss.push("a valid email");
+ if (miss.length) { err.textContent = "Please add your " + miss.join(" and ") + " in About you."; const el = document.getElementById(miss[0]==="name"?"name":"email"); el.scrollIntoView({block:"center"}); el.focus(); return; }
+ if (dateErr()) { err.textContent = "Please fix your dates: " + dateErr(); document.getElementById("end").scrollIntoView({block:"center"}); return; }
+ if (!SCRIPT_URL) { err.textContent = "This form isn't connected yet. Please email TheParkPilot@gmail.com."; return; }
+ err.textContent = "";
+ const btn = document.getElementById("send"); btn.disabled = true; btn.textContent = "Sending…";
+ const payload = {answers: JSON.parse(JSON.stringify(v)), summary: summary(), sentAt: new Date().toString()};
+ try {
+  await fetch(SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
+  document.getElementById("doneH").textContent = "You're cleared for takeoff";
+  document.getElementById("doneP").textContent = `Your answers are in. Check ${v.email.trim()} in the next few minutes for your trip versions from Park Pilot. If you don't see it, check your spam or promotions folder.`;
+  show(true); window.scrollTo(0, 0);
+ } catch (x) {
+  err.textContent = "Something went wrong sending your answers. Check your connection and try again.";
+ }
+ btn.disabled = false; btn.textContent = "Send to my Pilot";
+}
+
+form.addEventListener("input", read);
+form.addEventListener("change", read);
+form.addEventListener("submit", e => { e.preventDefault(); submit(); });
+document.getElementById("send").addEventListener("click", submit);
+document.getElementById("edit").addEventListener("click", () => { show(false); document.getElementById("about").scrollIntoView(); });
+
+fill(); update();
+}
+</script>
+</body>
+</html>
