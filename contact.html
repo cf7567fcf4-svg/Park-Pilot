@@ -71,10 +71,9 @@ footer{padding:24px max(5vw,16px) 48px;color:var(--mute);font-size:13px;text-ali
  </div>
 </main>
 <footer>Park Pilot is an independent trip planning service and is not affiliated with Disney.</footer>
-<script src="config.js"></script>
 <script>
 {
-const SCRIPT_URL = window.PARK_PILOT_SCRIPT_URL || "";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz3vTU8bfLFaRV28hVS3Q05ylL3pyM4iVmJo9fBwZBcaLj9FhpFaGRqvrosQid9lTKgqg/exec";
 const form = document.getElementById("form"), err = document.getElementById("err"), btn = document.getElementById("send");
 const val = id => document.getElementById(id).value.trim();
 form.addEventListener("submit", async e => {
