@@ -354,7 +354,7 @@ function thanksWords_(name) {
     paragraphs: [
       "Hi " + (name || "there") + ",",
       "Thanks for signing up for The Park Pilot. We're coming soon, and we'll email you the day we open.",
-      "Here's what we're getting ready. You tell us how your crew likes to vacation, and we send back three versions of your Walt Disney World trip: budget, moderate and best vacation ever. Then you have a real person to text with questions, before you go and while you're in the park.",
+      "Here's what is landing soon: You tell us how your crew likes to vacation, and we send back three versions of your Walt Disney World trip: budget, moderate and best vacation ever. Then you have a real person to text with questions, before you go and while you're in the park.",
       "Already have dates in mind? Reply to this email and tell us when you're going and who's coming along. We'd love to hear about it."
     ],
     signoff: "See you at rope drop,",
