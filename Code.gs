@@ -4,7 +4,7 @@
 var BRAND = "Park Pilot";
 var OWNER_EMAIL = "TheParkPilot@gmail.com";
 var VOICE_NUMBER = ""; // Your Google Voice number, for example "+13135551234"
-var SITE_URL = "https://cf7567fcf4-svg.github.io/Park-Pilot/";
+var SITE_URL = "https://theparkpilot.netlify.app/";
 var MODEL = "claude-sonnet-5-5";
 var SESSION_DAYS = 30;
 
