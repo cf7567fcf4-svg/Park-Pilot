@@ -54,6 +54,8 @@ select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),
 .land{height:300px;display:flex;align-items:flex-end;justify-content:center}
 #spark{background:none;border:0;color:#dbe4ff;font-family:inherit;font-weight:500;font-size:17px;min-height:44px;padding:0 14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1000px){.lead{grid-template-columns:minmax(0,1fr) 340px;gap:20px 32px}.lead h1{font-size:54px}}
+@media(min-width:701px) and (max-width:1000px){.sky{min-height:max(100svh,1060px)}}
+@media(min-width:1001px){.sky{min-height:max(100svh,860px)}}
 @media(max-width:700px){.lead{grid-template-columns:1fr;margin-top:12px}.lead h1{font-size:clamp(40px,11.4vw,64px);margin-bottom:12px}.panel{padding:18px}.land{height:270px}}
 .more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;font-size:19px;color:var(--sun);text-underline-offset:4px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
