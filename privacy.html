@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Park Pilot: privacy</title>
+<meta name="theme-color" content="#2448d8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%232448d8'/%3E%3Cpath d='M6 19.5 26 9.500l-7.200 15.500-3.400-6.700z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1240);--ink:light-dark(#0f1a56,#f1f4ff);--mute:light-dark(#4c5687,#b3bfec);
+--tile:light-dark(#e9efff,#172265);--line:light-dark(#cbd6f7,#33418f);--chip:light-dark(#ffffff,#111a52);
+--acc:light-dark(#2448d8,#4a72f5);--accInk:#ffffff;--link:light-dark(#2448d8,#a9c1fb);--sun:#ffd24a;--navy:#0f1a56;--blue:#2448d8;--warn:light-dark(#c4261d,#ff9d94);--m1:var(--blue);--m2:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 Jost,"Avenir Next",Avenir,"Century Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-.01em;text-decoration:none;min-height:44px}
+.brand svg{width:30px;height:30px;flex:none}
+.sky{position:relative;isolation:isolate;overflow:hidden;background:var(--blue);color:#fff;--m1:#fff;--m2:#2448d8}
+.sky .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:4px;font-family:inherit;font-weight:600;font-size:18px;line-height:1.2;text-decoration:none;border:0;cursor:pointer;background:var(--acc);color:#fff}
+.btn.sun{background:var(--sun);color:var(--navy)}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--navy)}
+.plane{offset-path:path("M330 700C400 560 500 465 620 490S740 610 820 590S910 545 935 520");offset-distance:100%;offset-rotate:auto}.rv{stroke-dasharray:100;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){.plane{animation:fly 3.4s .4s cubic-bezier(.45,.05,.35,1) backwards}.rv{animation:trail 3.4s .4s cubic-bezier(.45,.05,.35,1) backwards}@keyframes fly{from{offset-distance:0}}@keyframes trail{from{stroke-dashoffset:100}}.lit circle{animation:lit .5s calc(.25s + var(--i)*.09s) backwards}@keyframes lit{from{opacity:0}60%{opacity:1}75%{opacity:.35}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--w:760px}.bar{background:var(--blue);color:#fff;--m1:#fff;--m2:#2448d8;padding:12px max(5vw,20px)}.bar .brand{display:flex;max-width:var(--w);margin-inline:auto}main{max-width:calc(var(--w) + 2*max(5vw,20px));margin:0 auto;padding:clamp(32px,5vw,64px) max(5vw,20px) 72px}h1{font-size:clamp(38px,6vw,58px);margin-bottom:8px}h2{font-size:25px;margin:34px 0 8px}.date{color:var(--mute);margin:0 0 24px}ul{padding-left:20px}li{margin-bottom:6px}p,li{max-width:66ch}
+.foot{background:var(--navy);color:#dbe4ff;padding:28px max(5vw,20px,50vw - 590px) 40px;font-size:16px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.foot p{margin:0;max-width:56ch}.foot nav{display:flex;flex-wrap:wrap;gap:0 22px}.foot nav a{min-height:44px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="var(--m1)"/><path d="M6 19.5 26 9.500l-7.200 15.500-3.400-6.700L6 19.500Z" fill="var(--m2)"/></svg>The Park Pilot</a></header>
+<main>
+<h1>Privacy policy</h1>
+<p class="date">Effective December 30, 2026</p>
+<p>The Park Pilot isn't open yet. This policy covers the interest list on this site. We'll update it before we open.</p>
+<h2>What we collect</h2>
+<ul>
+<li><strong>Interest list:</strong> your email address and, if you share them, your first name and when you're thinking of going.</li>
+<li><strong>Emails:</strong> anything you choose to tell us when you write to us.</li>
+</ul>
+<h2>How we use it</h2>
+<p>To thank you for signing up, answer your emails and tell you about the opening of The Park Pilot. Reply to any of our emails to be taken off the list.</p>
+<h2>Where it's kept</h2>
+<p>The list is stored in Google Sheets and our emails are sent with Gmail. GitHub hosts this website, and the lettering loads from Google Fonts, so those services may see technical details such as your IP address.</p>
+<h2>What we don't do</h2>
+<p>We don't sell your personal information, and we don't share it except with the services above to run this site, or when the law requires it.</p>
+<h2>Your choices</h2>
+<p>To see, correct or delete your information, email <a href="mailto:TheParkPilot@gmail.com">TheParkPilot@gmail.com</a>. We keep it until you ask us to remove it or we no longer need it.</p>
+<h2>Children</h2>
+<p>The Park Pilot is meant for adults planning trips. We don't knowingly collect information from children under 13.</p>
+</main>
+<footer class="foot"><p>The Park Pilot is an independent trip planning service and is not affiliated with Disney. Questions? <a href="mailto:TheParkPilot@gmail.com">TheParkPilot@gmail.com</a></p><nav aria-label="Footer"><a href="./">Home</a></nav></footer>
+</body>
+</html>
