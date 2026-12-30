@@ -380,7 +380,9 @@ function thanksHtml_(name) {
     '<div style="display:none;max-height:0;overflow:hidden">We\'re coming soon, and you\'ll hear from us the day we open.</div>' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9efff"><tr><td align="center" style="padding:24px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff">' +
-    '<tr><td style="background:#2448d8;padding:30px 28px 26px"><p style="margin:0 0 8px;' + font + 'font-size:18px;font-weight:600;color:#ffffff">The Park Pilot</p>' +
+    '<tr><td style="background:#2448d8;padding:24px 28px 26px"><table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px"><tr>' +
+    '<td style="padding-right:12px"><img src="' + SITE_URL + 'logo-email.png" width="60" height="60" alt="" style="display:block;border:0"></td>' +
+    '<td style="' + font + 'font-size:22px;font-weight:600;color:#ffffff">The Park Pilot</td></tr></table>' +
     '<h1 style="margin:0;' + font + 'font-size:40px;line-height:1.05;font-weight:600;color:#ffffff">' + html_(w.title) + "</h1></td></tr>" +
     '<tr><td style="background:#2448d8;font-size:0;line-height:0"><img src="' + SITE_URL + 'skyline.png" width="600" alt="" style="display:block;width:100%;height:auto;border:0"></td></tr>' +
     '<tr><td style="padding:30px 28px 12px">' + p +
